@@ -20,7 +20,7 @@ const event = {
   date: "2026-12-31",
   timeLabel: "6:00 PM onwards",
   venue: "Koladyputhenpurayil (H), Thadiyampadu, Vazhathope",
-  venueNote: "Near Pappens Kitchen Auditorium",
+  venueNote: "At our home · Near Pappens Kitchen Auditorium",
   maps: "https://maps.app.goo.gl/Qbduaz3aRtiutYcJA?g_st=ac",
   primaryPhone: "919447823958",
   primaryPhoneDisplay: "+91 94478 23958",
