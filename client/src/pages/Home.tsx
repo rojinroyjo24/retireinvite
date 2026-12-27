@@ -8,26 +8,27 @@ import {
   ExternalLink,
   Flame,
   HeartHandshake,
-  Lightbulb,
   MapPin,
-  MessageCircle,
   Phone,
   RadioTower,
   Sparkles,
 } from "lucide-react";
+import royPhoto from "../../../roy-illustrated.jpg";
 
-// Update these details with your father's actual information before sharing.
 const event = {
-  honouree: "Raghavan Nair",
+  honouree: "Roy K Joseph",
   designation: "Overseer, Kerala State Electricity Board",
   dateLabel: "31 December 2026",
   date: "2026-12-31",
   timeLabel: "6:00 PM onwards",
-  venue: "Sree Nilayam, Kottayam, Kerala 686001",
-  maps: "https://www.google.com/maps/search/?api=1&query=Sree+Nilayam+Kottayam+Kerala+686001",
-  phone: "919876543210",
-  phoneDisplay: "+91 98765 43210",
-  years: "35",
+  venue: "Our Residence",
+  venueNote: "At my home — tap below for Google Maps",
+  maps: "https://maps.app.goo.gl/Qbduaz3aRtiutYcJA?g_st=ac",
+  primaryPhone: "919447823958",
+  primaryPhoneDisplay: "+91 94478 23958",
+  secondaryPhone: "919072783958",
+  secondaryPhoneDisplay: "+91 90727 83958",
+  years: "27",
 };
 
 function SectionKicker({ children }: { children: React.ReactNode }) {
@@ -56,13 +57,13 @@ function addToCalendar() {
     "VERSION:2.0",
     "PRODID:-//Retirement Celebration//EN",
     "BEGIN:VEVENT",
-    "UID:retirement-celebration-2026@retireinvite.local",
+    "UID:retirement-celebration-2026-roy@retireinvite.local",
     "DTSTAMP:20260101T000000Z",
     "DTSTART:20261231T123000Z",
     "DTEND:20261231T150000Z",
     `SUMMARY:Retirement Celebration — ${event.honouree}`,
-    `LOCATION:${event.venue}`,
-    `DESCRIPTION:Please join me for a warm evening celebrating my retirement after ${event.years} years of public service.`,
+    `LOCATION:${event.venue} (${event.maps})`,
+    `DESCRIPTION:Please join me for a warm evening celebrating my retirement after ${event.years} years of public service. Directions: ${event.maps}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
@@ -77,7 +78,6 @@ function addToCalendar() {
 }
 
 export default function Home() {
-  const whatsapp = `https://wa.me/${event.phone}?text=${encodeURIComponent(`Hello ${event.honouree}, thank you for the warm invitation! I would be delighted to join your retirement celebration on ${event.dateLabel}.`)}`;
   const [copied, setCopied] = useState(false);
   const copyLink = async () => {
     const shareUrl = window.location.href;
@@ -104,7 +104,7 @@ export default function Home() {
   return <main className="invitation-shell">
     <section className="hero" id="top">
       <div className="hero-lines" aria-hidden="true"><i /><i /><i /></div>
-      <div className="hero-topline"><span className="monogram">RC</span><span>31 · 12 · 2026</span></div>
+      <div className="hero-topline"><span>31 · 12 · 2026</span></div>
       <div className="hero-copy">
         <p className="eyebrow"><Sparkles size={14} /> A new chapter begins</p>
         <h1>Retirement<br /><em>Celebration</em></h1>
@@ -112,7 +112,9 @@ export default function Home() {
       </div>
       <div className="portrait-wrap">
         <div className="portrait-halo" />
-        <div className="portrait-frame"><div className="portrait-placeholder"><Lightbulb size={46} strokeWidth={1} /><span>PHOTO<br />COMING SOON</span></div></div>
+        <div className="portrait-frame">
+          <img className="portrait-photo" src={royPhoto} alt={event.honouree} />
+        </div>
         <div className="portrait-caption"><span>Warmly inviting you</span><strong>{event.honouree}</strong><small>{event.designation}</small></div>
       </div>
       <a className="scroll-cue" href="#invitation"><ArrowDown size={16} /> Scroll to the invitation</a>
@@ -142,7 +144,7 @@ export default function Home() {
       <div className="detail-stack">
         <div className="detail-card"><CalendarDays /><div><small>Retirement date</small><strong>{event.dateLabel}</strong></div></div>
         <div className="detail-card"><Clock3 /><div><small>Function</small><strong>Thursday · {event.timeLabel}</strong><span>Indian Standard Time</span></div></div>
-        <div className="detail-card"><MapPin /><div><small>Venue</small><strong>{event.venue}</strong><span>My residence</span></div></div>
+        <div className="detail-card"><MapPin /><div><small>Venue</small><strong>{event.venue}</strong><span>{event.venueNote}</span></div></div>
       </div>
     </section>
 
@@ -155,19 +157,19 @@ export default function Home() {
 
     <section className="section location-section" id="location">
       <div className="location-copy"><SectionKicker>Find your way</SectionKicker><h2>I look forward<br /><em>to welcoming you.</em></h2><p>{event.venue}</p><a className="text-link" href={event.maps} target="_blank" rel="noreferrer">Get directions <ExternalLink size={14} /></a></div>
-      <div className="map-card"><div className="map-grid" /><MapPin className="map-pin" size={32} /><span>Venue location · Kottayam</span></div>
+      <a className="map-card" href={event.maps} target="_blank" rel="noreferrer" aria-label="Open venue location in Google Maps"><div className="map-grid" /><MapPin className="map-pin" size={32} /><span>Open in Google Maps</span></a>
     </section>
 
     <section className="section actions-section">
       <SectionKicker>Stay in touch</SectionKicker><h2>I’d love<br /><em>to hear from you.</em></h2>
       <div className="action-list">
         <button className="action-button gold-button" onClick={addToCalendar}><CalendarDays /><span><strong>Add to Calendar</strong><small>Save the date to your phone</small></span><ChevronDown /></button>
-        <a className="action-button" href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle /><span><strong>Confirm Attendance</strong><small>Send me a WhatsApp message</small></span><ChevronDown /></a>
-        <a className="action-button" href={`tel:+${event.phone}`}><Phone /><span><strong>Call Me</strong><small>{event.honouree} · {event.phoneDisplay}</small></span><ChevronDown /></a>
+        <a className="action-button" href={`tel:+${event.primaryPhone}`}><Phone /><span><strong>Call Me</strong><small>{event.honouree} · {event.primaryPhoneDisplay}</small></span><ChevronDown /></a>
+        <a className="action-button" href={`tel:+${event.secondaryPhone}`}><Phone /><span><strong>Call (Alternate)</strong><small>{event.secondaryPhoneDisplay}</small></span><ChevronDown /></a>
       </div>
       <button className="share-button" onClick={copyLink}>{copied ? <Check size={15} /> : <HeartHandshake size={15} />}{copied ? "Invitation link copied" : "Share this invitation"}</button>
     </section>
 
-    <footer className="footer"><div className="footer-mark"><span className="monogram">RC</span><span /></div><h2>Thank you<br /><em>for being part of my journey.</em></h2><p>Your presence, blessings and good wishes mean the world to me and my family.</p><strong>{event.honouree}</strong><small>With gratitude · December 2026</small></footer>
+    <footer className="footer"><div className="footer-mark"><span /></div><h2>Thank you<br /><em>for being part of my journey.</em></h2><p>Your presence, blessings and good wishes mean the world to me and my family.</p><strong>{event.honouree}</strong><small>With gratitude · December 2026</small></footer>
   </main>;
 }

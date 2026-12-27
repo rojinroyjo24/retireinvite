@@ -21,6 +21,7 @@ export default defineConfig({
     port: 3000,
     fs: {
       strict: true,
+      allow: [path.resolve(import.meta.dirname)],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.*"],
     },
   },

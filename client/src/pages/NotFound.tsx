@@ -7,7 +7,6 @@ export default function NotFound() {
   return (
     <main className="footer" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
       <div className="footer-mark">
-        <span className="monogram">RC</span>
         <span />
       </div>
       <h2>
