@@ -104,7 +104,7 @@ export default function Home() {
   return <main className="invitation-shell">
     <section className="hero" id="top">
       <div className="hero-lines" aria-hidden="true"><i /><i /><i /></div>
-      <div className="hero-topline"><span>31 · 12 · 2026</span></div>
+      <div className="hero-topline"><span className="topline-rule" /><span>31 · 12 · 2026</span><span className="topline-rule" /></div>
       <div className="hero-copy">
         <p className="eyebrow"><Sparkles size={14} /> A new chapter begins</p>
         <h1>Retirement<br /><em>Celebration</em></h1>
