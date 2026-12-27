@@ -1,9 +1,11 @@
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
 
-function Router() {
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+function AppRoutes() {
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -16,7 +18,9 @@ function Router() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <Router />
+      <WouterRouter base={basePath || undefined}>
+        <AppRoutes />
+      </WouterRouter>
     </ErrorBoundary>
   );
 }
