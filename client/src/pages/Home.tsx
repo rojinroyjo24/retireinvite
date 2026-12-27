@@ -19,8 +19,8 @@ const event = {
   dateLabel: "31 December 2026",
   date: "2026-12-31",
   timeLabel: "6:00 PM onwards",
-  venue: "Koladyputhenpurayil (H), Thadiyampadu, Vazhathope",
-  venueNote: "At our home · Near Pappens Kitchen Auditorium",
+  venue: "Our Residence",
+  venueNote: "Tap below for Google Maps",
   maps: "https://maps.app.goo.gl/Qbduaz3aRtiutYcJA?g_st=ac",
   primaryPhone: "919447823958",
   primaryPhoneDisplay: "+91 94478 23958",
@@ -153,7 +153,7 @@ export default function Home() {
     </section>
 
     <section className="section location-section" id="location">
-      <div className="location-copy"><SectionKicker>Find your way</SectionKicker><h2>I look forward<br /><em>to welcoming you.</em></h2><p>{event.venue}<br />{event.venueNote}</p><a className="text-link" href={event.maps} target="_blank" rel="noreferrer">Get directions <ExternalLink size={14} /></a></div>
+      <div className="location-copy"><SectionKicker>Find your way</SectionKicker><h2>I look forward<br /><em>to welcoming you.</em></h2><p>{event.venue}</p><a className="text-link" href={event.maps} target="_blank" rel="noreferrer">Get directions <ExternalLink size={14} /></a></div>
       <a className="map-card" href={event.maps} target="_blank" rel="noreferrer" aria-label="Open venue location in Google Maps"><div className="map-grid" /><MapPin className="map-pin" size={32} /><span>Open in Google Maps</span></a>
     </section>
 
