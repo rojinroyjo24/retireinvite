@@ -10,8 +10,6 @@ import {
   HeartHandshake,
   MapPin,
   Phone,
-  RadioTower,
-  Sparkles,
 } from "lucide-react";
 import royPhoto from "../../../roy-illustrated.jpg";
 
@@ -28,7 +26,7 @@ const event = {
   primaryPhoneDisplay: "+91 94478 23958",
   secondaryPhone: "919072783958",
   secondaryPhoneDisplay: "+91 90727 83958",
-  years: "27",
+  years: "28",
 };
 
 function SectionKicker({ children }: { children: React.ReactNode }) {
@@ -106,7 +104,7 @@ export default function Home() {
       <div className="hero-lines" aria-hidden="true"><i /><i /><i /></div>
       <div className="hero-topline"><span className="topline-rule" /><span>31 · 12 · 2026</span><span className="topline-rule" /></div>
       <div className="hero-copy">
-        <p className="eyebrow"><Sparkles size={14} /> A new chapter begins</p>
+        <p className="eyebrow">Warmly inviting you</p>
         <h1>Retirement<br /><em>Celebration</em></h1>
         <p className="hero-intro">Please join me for an evening of gratitude, light and togetherness.</p>
       </div>
@@ -115,7 +113,7 @@ export default function Home() {
         <div className="portrait-frame">
           <img className="portrait-photo" src={royPhoto} alt={event.honouree} />
         </div>
-        <div className="portrait-caption"><span>Warmly inviting you</span><strong>{event.honouree}</strong><small>{event.designation}</small></div>
+        <div className="portrait-caption"><span>{event.years} years of service</span><strong>{event.honouree}</strong><small>{event.designation}</small></div>
       </div>
       <a className="scroll-cue" href="#invitation"><ArrowDown size={16} /> Scroll to the invitation</a>
     </section>
@@ -131,7 +129,6 @@ export default function Home() {
     </section>
 
     <section className="section navy-section journey-section">
-      <div className="journey-art" aria-hidden="true"><RadioTower size={118} strokeWidth={0.7} /><div className="glow-dot" /></div>
       <SectionKicker>My journey in service</SectionKicker>
       <h2>A steady light<br /><em>for {event.years} years.</em></h2>
       <p>Every working day carried a simple promise: to keep the lights on, the lines strong, and our communities connected. As I look back on these decades of service, I am deeply grateful to everyone who walked alongside me along the way.</p>
